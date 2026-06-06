@@ -1,11 +1,75 @@
+import Link from 'next/link';
+import { intro } from '@/content/bio';
+import { socials } from '@/content/site';
+import { featuredProjects } from '@/content/projects';
+import { getAllPosts } from '@/lib/mdx';
+import { ProjectCard } from '@/components/ProjectCard';
+import { PostCard } from '@/components/PostCard';
+import { site } from '@/content/site';
+
 export default function Home() {
+  const featured = featuredProjects();
+  const recent = getAllPosts().slice(0, 3);
+
   return (
-    <>
-      <h1 className="h-display">Pranav Kural</h1>
-      <p className="mt-3 text-base leading-7 text-[var(--fg-muted)]">
-        Software engineer at AWS. Distributed systems, GenAI tooling, full-stack apps.
-      </p>
-      <p className="label-mono mt-8">CURRENTLY — AWS S3 METADATA · VANCOUVER</p>
-    </>
+    <div className="space-y-20">
+      <section>
+        <h1 className="h-display">{site.name}</h1>
+        <p className="mt-5 max-w-prose text-lg leading-relaxed text-[var(--fg-muted)]">
+          {intro}
+        </p>
+        <p className="label-mono mt-8">
+          CURRENTLY — AWS S3 METADATA · {site.location.toUpperCase()}
+        </p>
+      </section>
+
+      <section className="space-y-6">
+        <div className="flex items-baseline justify-between">
+          <h2 className="label-mono text-[var(--fg)]">Selected work</h2>
+          <Link href="/projects" className="font-mono text-xs text-[var(--fg-subtle)] hover:text-[var(--fg)]">
+            All projects →
+          </Link>
+        </div>
+        <div className="space-y-6">
+          {featured.map((p, i) => (
+            <ProjectCard key={p.slug} project={p} index={i} />
+          ))}
+        </div>
+      </section>
+
+      {recent.length > 0 ? (
+        <section className="space-y-6">
+          <div className="flex items-baseline justify-between">
+            <h2 className="label-mono text-[var(--fg)]">Recent writing</h2>
+            <Link href="/writing" className="font-mono text-xs text-[var(--fg-subtle)] hover:text-[var(--fg)]">
+              All posts →
+            </Link>
+          </div>
+          <div className="space-y-6">
+            {recent.map((p) => (
+              <PostCard key={p.slug} post={p} />
+            ))}
+          </div>
+        </section>
+      ) : null}
+
+      <section>
+        <h2 className="label-mono mb-4">Elsewhere</h2>
+        <ul className="flex flex-wrap gap-x-6 gap-y-2 font-mono text-sm">
+          {socials.map((s) => (
+            <li key={s.label}>
+              <a
+                href={s.href}
+                target={s.label === 'Email' ? undefined : '_blank'}
+                rel="noopener noreferrer"
+                className="hover:text-[var(--fg-subtle)]"
+              >
+                {s.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    </div>
   );
 }
