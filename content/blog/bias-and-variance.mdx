@@ -1,0 +1,72 @@
+---
+title: Handling Bias and Variance in Machine Learning models
+date: '2023-07-03'
+summary: >-
+  A concise point-to-point reference on dealing with bias and variance in ML
+  models
+tags:
+  - artificial intelligence
+  - machine learning
+draft: true
+---
+
+## Types
+
+### Under-fitting or High Bias
+- Model **does not** fit the data very well or is incapable of representing the data accurately
+- Low number of features
+- Performs **poorly on training data**
+  
+### Over-fitting or High Variance
+- Model fits the training data *too accurately* so, not very flexible in working with data thats not similar in nature to training data
+- Too many features
+- Performs **extremely well with training data**
+- Performs **poorly on test data or new data** (which is not exactly similar to training data)
+
+### High Bias and High Variance
+- Happens very rarely
+- Performs **poorly on both training data and on test and new data**
+
+### Near-perfect-fit
+- Model fits the data without over-fitting or under-fitting
+- Just right number of features
+- Performs **quite well on training data**
+- Performs **well on test data (and might also for new data)**
+
+## Solutions
+Based on the type of bias or variance problem you're dealing with:
+
+### Over-fitting or High Variance
+---
+#### Training Data
+Adding more **high-quality** training data might help:
+  - increase diversity in training data, hence model would tend to be less prone to become over-fit
+  - decrease variance, enabling even a complicated model to perform better without over-fitting the training data
+
+To know more in detail, read [In Machine Learning, What is Better: More Data or better Algorithms](https://www.kdnuggets.com/2015/06/machine-learning-more-data-better-algorithms.html)
+
+#### Regularization
+- Helps keep certain or all weights small, thereby controlling the magnitude of influence certain or all features have on model output
+- Reduce the size/weight/influence of certain features on model output
+- One way to do: penalizing model for higher values of weights of features the influence of which we want to minimize, example- , lets say we’re using SME loss function, then our cost function might look like something below:
+    
+    $$
+    J(\vec{w},b) = \frac{1}{2m}\sum{(f(\vec{x}_i) - \vec{y_i})^2} + 10\vec{w}_2 + 100\vec{w}_4
+    $$
+    
+  Model will try to minimize values of $w_2$ and $w_4$, and value of $w_4$ will be minimized more than $w_2$.
+    
+- When don’t know which features to penalize, we penalize all features to some extent
+  Example, model cost function might look like:
+  $$
+  J(\vec{w},b) = \frac{1}{2m}\sum_{i=1}^m{(f(\vec{x}_i) - \vec{y_i})^2} + \frac{\lambda}{2m}\sum_{j=1}^n{w_j}
+$$
+  
+  Last component denotes the part that relates to regularization.
+
+$\lambda$ → **regularization parameter**
+
+- how much to regularize 
+- higher the more regularized
+- higher lambda value would lead to extremely small values of weight parameters
+- when $\lambda = 0$ there is no regularization
