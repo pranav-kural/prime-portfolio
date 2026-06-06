@@ -291,7 +291,7 @@ components/
 
 ## 8. Routing & redirects
 
-`middleware.ts` runs on the Edge (default for middleware). Single rule:
+`middleware.ts` runs on Vercel Functions (Fluid Compute, the current default — middleware is no longer edge-only). Single rule:
 
 ```
 /blog        → 308 → /writing
