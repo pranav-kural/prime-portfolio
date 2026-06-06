@@ -36,3 +36,6 @@ playwright/.cache
 
 # vercel
 .vercel
+
+# claude code local state
+.claude/
