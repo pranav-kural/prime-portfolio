@@ -3,6 +3,18 @@
 @theme {
   --font-sans: var(--font-geist-sans), system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+
+  /* Color tokens — exposed to Tailwind via [var()] */
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-fg: var(--fg);
+  --color-fg-muted: var(--fg-muted);
+  --color-fg-subtle: var(--fg-subtle);
+  --color-border: var(--border);
+
+  /* Layout */
+  --container-prose: 38rem;
+  --container-page: 72rem;
 }
 
 :root {
@@ -14,5 +26,96 @@
   --border: #e5e5e5;
 }
 
-html { color-scheme: light dark; }
-html, body { background: var(--bg); color: var(--fg); }
+[data-theme='dark'] {
+  --bg: #0a0a0a;
+  --surface: #111111;
+  --fg: #f5f5f5;
+  --fg-muted: #a3a3a3;
+  --fg-subtle: #737373;
+  --border: #1f1f1f;
+}
+
+html {
+  color-scheme: light dark;
+}
+
+html,
+body {
+  background: var(--bg);
+  color: var(--fg);
+}
+
+/* Default link treatment: no underline; hover gets a thin underline */
+a {
+  color: inherit;
+  text-decoration: none;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
+}
+a:hover {
+  text-decoration: underline;
+}
+
+/* Focus-visible: 1px solid fg, offset 2px */
+:focus-visible {
+  outline: 1px solid var(--fg);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+/* Mono label utility — used for section labels, metadata, tags */
+.label-mono {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  line-height: 1.4;
+  color: var(--fg-subtle);
+}
+
+/* Display heading */
+.h-display {
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+}
+
+/* Selection */
+::selection {
+  background: var(--fg);
+  color: var(--bg);
+}
+
+/* rehype-pretty-code: theme switching */
+[data-theme='dark'] code[data-theme*='light'],
+[data-theme='dark'] code[data-theme*='light'] span {
+  display: none;
+}
+[data-theme='light'] code[data-theme*='dark'],
+[data-theme='light'] code[data-theme*='dark'] span,
+:root:not([data-theme='dark']) code[data-theme*='dark'],
+:root:not([data-theme='dark']) code[data-theme*='dark'] span {
+  display: none;
+}
+pre {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 1rem 1.25rem;
+  overflow-x: auto;
+  font-size: 0.875rem;
+  line-height: 1.6;
+}
+pre code {
+  font-family: var(--font-mono);
+}
+:not(pre) > code {
+  font-family: var(--font-mono);
+  font-size: 0.875em;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  padding: 0.1em 0.35em;
+}
