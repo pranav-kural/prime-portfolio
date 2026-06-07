@@ -18,7 +18,7 @@ export default function Home() {
         <p className="mt-5 max-w-prose text-lg leading-relaxed text-[var(--fg-muted)]">
           {intro}
         </p>
-        <p className="label-mono mt-8">
+        <p className="label-mono mt-8 text-[var(--emerald)]">
           CURRENTLY — AWS S3 METADATA · {site.location.toUpperCase()}
         </p>
       </section>

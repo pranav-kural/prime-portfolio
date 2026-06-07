@@ -9,7 +9,7 @@ function MdxLink({ href, children, ...rest }: ComponentProps<'a'>) {
   if (!href) return <a {...rest}>{children}</a>;
   if (isInternal(href)) {
     return (
-      <Link href={href} className="underline underline-offset-[3px] decoration-[var(--border)] hover:decoration-[var(--fg)]">
+      <Link href={href} className="underline underline-offset-[3px] decoration-[var(--emerald)]/60 hover:decoration-[var(--emerald)] text-[var(--emerald)]">
         {children}
       </Link>
     );
@@ -19,7 +19,7 @@ function MdxLink({ href, children, ...rest }: ComponentProps<'a'>) {
       href={href}
       target="_blank"
       rel="noopener noreferrer"
-      className="underline underline-offset-[3px] decoration-[var(--border)] hover:decoration-[var(--fg)]"
+      className="underline underline-offset-[3px] decoration-[var(--emerald)]/60 hover:decoration-[var(--emerald)] text-[var(--emerald)]"
       {...rest}
     >
       {children}

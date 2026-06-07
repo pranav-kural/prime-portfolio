@@ -63,7 +63,7 @@ export default async function PostPage({
       <article className="space-y-6 min-w-0">
         <header className="space-y-3">
           <p className="label-mono">
-            <Link href="/writing" className="hover:text-[var(--fg)]">← Writing</Link>
+            <Link href="/writing" className="hover:text-[var(--sage-fg)]">← Writing</Link>
           </p>
           <p className="font-mono text-xs text-[var(--fg-subtle)]">
             {formatDate(post.date)} · {post.readingTime}

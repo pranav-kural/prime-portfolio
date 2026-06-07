@@ -46,7 +46,7 @@ export function ThemeToggle() {
       onClick={toggle}
       aria-pressed={theme === 'dark'}
       aria-label={`Switch to ${theme === 'light' ? 'dark' : 'light'} theme`}
-      className="font-mono text-xs uppercase tracking-wider text-[var(--fg-subtle)] hover:text-[var(--fg)] transition-colors"
+      className="font-mono text-xs uppercase tracking-wider text-[var(--fg-subtle)] hover:text-[var(--cyan)] transition-colors"
     >
       {theme === 'light' ? 'dark' : 'light'}
     </button>

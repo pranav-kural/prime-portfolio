@@ -48,7 +48,7 @@ export default async function CaseStudyPage({
     <article className="space-y-8">
       <header className="space-y-4">
         <p className="label-mono">
-          <Link href="/projects" className="hover:text-[var(--fg)]">← Projects</Link>
+          <Link href="/projects" className="hover:text-[var(--sage-fg)]">← Projects</Link>
         </p>
         <h1 className="h-display">{project.name}</h1>
         <p className="text-lg leading-relaxed text-[var(--fg-muted)] max-w-prose">

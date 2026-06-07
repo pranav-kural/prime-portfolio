@@ -16,6 +16,12 @@ function ExternalLink({ href, children }: { href: string; children: React.ReactN
   );
 }
 
+const INDEX_COLORS = [
+  'text-[var(--emerald)]',
+  'text-[var(--cyan)]',
+  'text-[var(--purple)]',
+] as const;
+
 export function ProjectCard({ project, index }: { project: Project; index?: number }) {
   const title = project.caseStudy ? (
     <Link href={`/projects/${project.slug}`}>{project.name}</Link>
@@ -27,13 +33,16 @@ export function ProjectCard({ project, index }: { project: Project; index?: numb
     project.name
   );
 
+  const indexColor =
+    typeof index === 'number' ? INDEX_COLORS[index % INDEX_COLORS.length] : undefined;
+
   return (
     <article className="border-t border-[var(--border)] pt-6">
       <MetaRow
         primary={
           <h3 className="text-lg">
             {typeof index === 'number' ? (
-              <span className="font-mono text-[var(--fg-subtle)] text-sm mr-2">
+              <span className={`font-mono text-sm mr-2 ${indexColor ?? ''}`}>
                 {String(index + 1).padStart(2, '0')}.
               </span>
             ) : null}

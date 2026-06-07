@@ -48,7 +48,7 @@ export function Toc() {
               href={`#${h.id}`}
               className={
                 active === h.id
-                  ? 'text-[var(--fg)]'
+                  ? 'text-[var(--emerald)] font-medium'
                   : 'text-[var(--fg-muted)] hover:text-[var(--fg)]'
               }
             >

@@ -38,7 +38,7 @@ export default async function TagPage({
     <div className="space-y-12">
       <header className="space-y-3">
         <p className="label-mono">
-          <Link href="/writing" className="hover:text-[var(--fg)]">← Writing</Link>
+          <Link href="/writing" className="hover:text-[var(--sage-fg)]">← Writing</Link>
         </p>
         <h1 className="h-display">{tagDisplay(slug)}</h1>
         <p className="text-[var(--fg-muted)]">{posts.length} post{posts.length === 1 ? '' : 's'}</p>
