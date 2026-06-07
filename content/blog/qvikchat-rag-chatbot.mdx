@@ -165,6 +165,7 @@ Let's decipher what each of those configuration options do to better understand 
 * `retriever` or `retrieverConfig`: When using RAG, we need to provide the chat endpoint the ability to **retrieve** additional context information from the knowledge base to answer the user query accurately. To do this, we can either provide the chat endpoint with a **data retriever** or the **configurations** needed to obtain a data retriever. Providing the configurations for the data retriever to the chat endpoint is the easiest way, but if you plan on sharing the data retriever (or, essentially the data) between multiple chat endpoints, it is better to create an instance of that data retriever. To learn more about configuring RAG for a chat endpoint, check the QvikChat documentation on the [RAG Chat Endpoint](https://qvikchat.pkural.ca/rag-guide#rag-chat-endpoint).
     
     * `retrievalOptions`: Optionally, you can also configure the way the data retriever should work by providing these configurations using `retrievalOptions` in the `retrieverConfig`. For example, in the code above, we explicitly set the number of documents to be retrieved to 15, where the default is 4. Such configurations would depend highly on the type of data you are working with and can be best deduced after thorough testing and analysis.
+</div>
 </details>
         
 
@@ -236,6 +237,7 @@ npx genkit start
 If you get an error while starting the Genkit Developer UI that states that port 400 is already in use, you can manually switch the port on which the Genkit Developer UI runs using the <code>--port</code> flag. 
 
 For example, the command <code>npx genkit start --port 4001</code> will start the developer UI on port 4001.
+</div>
 </details>
 
 In the Genkit Developer UI, you should be able to see `products-chat` in the **Flows** section on the left sidebar. On selecting it, you will see a text box displaying an object with the `query` property. As should be shown in the right sidebar of the developer UI, `query` is a required field for the input accepted by the `products-chat` endpoint. This is the field you can use to specify your questions. If all works well, on clicking the **Run** button, the response should be generated using the LLM and the data that we configured in the chat endpoint using RAG.
@@ -264,6 +266,7 @@ configureAndRunServer({
   }
 });
 ```
+</div>
 </details>
 
 Then from another terminal window, run the below `curl` command to send a `POST` request to the `products-chat` endpoint that we defined earlier.

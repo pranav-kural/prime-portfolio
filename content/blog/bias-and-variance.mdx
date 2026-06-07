@@ -49,24 +49,25 @@ To know more in detail, read [In Machine Learning, What is Better: More Data or 
 - Helps keep certain or all weights small, thereby controlling the magnitude of influence certain or all features have on model output
 - Reduce the size/weight/influence of certain features on model output
 - One way to do: penalizing model for higher values of weights of features the influence of which we want to minimize, example- , lets say we’re using SME loss function, then our cost function might look like something below:
-    
-    $$
-    J(\vec{w},b) = \frac{1}{2m}\sum{(f(\vec{x}_i) - \vec{y_i})^2} + 10\vec{w}_2 + 100\vec{w}_4
-    $$
-    
-  Model will try to minimize values of $w_2$ and $w_4$, and value of $w_4$ will be minimized more than $w_2$.
-    
+
+```latex
+J(\vec{w},b) = \frac{1}{2m}\sum{(f(\vec{x}_i) - \vec{y_i})^2} + 10\vec{w}_2 + 100\vec{w}_4
+```
+
+  Model will try to minimize values of `w_2` and `w_4`, and value of `w_4` will be minimized more than `w_2`.
+
 - When don’t know which features to penalize, we penalize all features to some extent
   Example, model cost function might look like:
-  $$
-  J(\vec{w},b) = \frac{1}{2m}\sum_{i=1}^m{(f(\vec{x}_i) - \vec{y_i})^2} + \frac{\lambda}{2m}\sum_{j=1}^n{w_j}
-$$
-  
+
+```latex
+J(\vec{w},b) = \frac{1}{2m}\sum_{i=1}^m{(f(\vec{x}_i) - \vec{y_i})^2} + \frac{\lambda}{2m}\sum_{j=1}^n{w_j}
+```
+
   Last component denotes the part that relates to regularization.
 
-$\lambda$ → **regularization parameter**
+`λ` → **regularization parameter**
 
 - how much to regularize 
 - higher the more regularized
 - higher lambda value would lead to extremely small values of weight parameters
-- when $\lambda = 0$ there is no regularization
+- when `λ = 0` there is no regularization

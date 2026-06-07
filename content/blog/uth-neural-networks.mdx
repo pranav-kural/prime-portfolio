@@ -13,7 +13,7 @@ tags:
 
 ## What are ANNs?
 
-Traditional ML (machine learning) is dependent on learning or extracting features and patterns from a given set of data, tweaking a set of values (called _weights_ and _bias_) which can help us make predictions when given new previously unseen data. When using this approach, we must manually identify the most optimal set of features which help ensure the most accurate predictions. However, [Deep Learning](https://en.wikipedia.org/wiki/Deep_learning) uses **artificial neural networks (ANNs)** to <span style="background:yellow">automatically</span> learn from large amounts of data. ANNs are like a computer version of the human brain, made up of many interconnected neurons that process information. A deep neural network has many layers of neurons that allow it to learn complex patterns in the data it's given. 
+Traditional ML (machine learning) is dependent on learning or extracting features and patterns from a given set of data, tweaking a set of values (called _weights_ and _bias_) which can help us make predictions when given new previously unseen data. When using this approach, we must manually identify the most optimal set of features which help ensure the most accurate predictions. However, [Deep Learning](https://en.wikipedia.org/wiki/Deep_learning) uses **artificial neural networks (ANNs)** to **automatically** learn from large amounts of data. ANNs are like a computer version of the human brain, made up of many interconnected neurons that process information. A deep neural network has many layers of neurons that allow it to learn complex patterns in the data it's given. 
 
 Each neuron in a neural network receives input from the previous layer of neurons and applies a simple mathematical function to that input, before passing its output on to the next layer. As data flows through the network, the weights of the connections between neurons are adjusted to minimize the difference between the predicted output and the actual output.
 
@@ -29,27 +29,29 @@ In a typical ANN, there are multiple layers of such neurons:
 
 Each neuron in each layer takes as input a vector and produces a scalar value often called an *activation value*. All such activation values are composed in a vector which is then supplied to the neurons in the next layer.
 
-### <span class="font-code">Layer 0</span>
+### `Layer 0`
 
-Vector <span class="red-text">$\vec{i}$</span> is the input vector which gets fed into the first layer (L1) of the NN. The values of these input vector is derived from the *training dataset*. These are the values being used to make predictions on, and are similar in nature to the values that the model will eventually be tested and used against.
+Vector `i` is the input vector which gets fed into the first layer (L1) of the NN. The values of these input vector is derived from the *training dataset*. These are the values being used to make predictions on, and are similar in nature to the values that the model will eventually be tested and used against.
 
-$$\vec{i} = <x_1, x_2, x_3, ..., x_t>$$
+```
+i = <x_1, x_2, x_3, ..., x_t>
+```
 
-### <span class="font-code">Layer 1</span>
+### `Layer 1`
 
 Below image shows how L1 might look under the hood:
 
 ![Layer 1 under the hood](/blog/uth-neural-networks/layer1-uth.jpeg)
 
-The output vector $\vec{a_3}$ is then fed into Layer 2.
+The output vector `a_3` is then fed into Layer 2.
 
-### <span class="font-code">Layer 2</span>
+### `Layer 2`
 
-Layer 2, similar to layer 1, takes an input vector, which is fed to each neuron in its layer, producing a scalar value. This scalar value represents the activation value produced by each perceptron in that layer. All these values are than combined into the output vector $\vec{a^2_n}$.
+Layer 2, similar to layer 1, takes an input vector, which is fed to each neuron in its layer, producing a scalar value. This scalar value represents the activation value produced by each perceptron in that layer. All these values are than combined into the output vector `a^2_n`.
 
 ![Layer 2 under the hood](/blog/uth-neural-networks/layer2-uth.jpeg)
 
-### <span class="font-code">Layer 4</span>
+### `Layer 4`
 
 Layer 3 functions similar to Layer 1 and 2, however, notice that Layer 4 takes in as input a vector from previous layer, and outputs a *scalar* value in case of this <abbr title="Neural Network">NN</abbr> example.
 

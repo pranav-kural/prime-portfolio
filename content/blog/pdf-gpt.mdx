@@ -30,19 +30,27 @@ Without adieu, here's what the API should do when completed:
 
 Using the `create` endpoint, user provides URL to the PDF file to initiate the creation of a vector store for the data in that file. This vector store will then be stored in [Pinecone](https://www.pinecone.io/) and will be queried when user makes queries.
 
-        /create?document_url={document_url}
+```
+/create?document_url={document_url}
+```
 
 If an index already created, user can use the `load` endpoint to initiate the process of loading the existing vector store from [Pinecone](https://www.pinecone.io/)
 
-        /load
+```
+/load
+```
 
 User can also add more documents or source data by using the `update` endpoint
 
-      /update?document_url={document_url}
+```
+/update?document_url={document_url}
+```
 
 To make a query and get response, we `query` endpoint:
 
-        /query?q={query text}
+```
+/query?q={query text}
+```
 
 ### Primary Tasks 🎯
 

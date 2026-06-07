@@ -86,7 +86,7 @@ Below you can see the process flow of some of the core components:
 
 You can interact with the AI Assistant from the [FRAGMENT AI Assistant website](https://ledaa-chat-interface.vercel.app/) or using the chat interface below. You can ask questions related to FRAGMENT and the AI Assistant will try to answer them to the best of its abilities. Under the `Retrieved Context` section, you can also view the document chunks that were retrieved from the knowledge base and used as context by the LLM for generating the answer.
 
-<iframe src="https://ledaa-chat-interface.vercel.app/" class="rounded" style="width: 100%; height: 500px; border: none;"></iframe>
+<iframe src="https://ledaa-chat-interface.vercel.app/" className="rounded w-full border-none" style={{ height: '500px' }}></iframe>
 The frontend website was developed using [Next.js](https://nextjs.org/) and designed using [Tailwind CSS](https://tailwindcss.com/). Moreover, the chat component was implemented using [deep-chat-react](https://www.npmjs.com/package/deep-chat-react) package.
 
 To provide a more deeper look into how the answers are being generated, a section called `Retrieved Context` has been added to displays the document chunks that were retrieved from the knowledge base and used as context by the LLM for generating the answer for a given query. These document chunks are retrieved from the vector store based on the user query and are used to enrich the user query with FRAGMENT specific information.
