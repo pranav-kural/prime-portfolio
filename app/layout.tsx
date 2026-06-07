@@ -7,6 +7,7 @@ import { Nav } from '@/components/Nav';
 import { Footer } from '@/components/Footer';
 import { site } from '@/content/site';
 import { absoluteUrl } from '@/lib/url';
+import { ogImageUrl } from '@/lib/og';
 import './globals.css';
 
 export const metadata: Metadata = {
@@ -19,6 +20,7 @@ export const metadata: Metadata = {
     url: site.url,
     title: site.name,
     description: site.description,
+    images: [ogImageUrl(site.name, 'PRANAV KURAL')],
   },
   twitter: { card: 'summary_large_image' },
 };

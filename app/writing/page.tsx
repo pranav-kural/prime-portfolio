@@ -2,10 +2,16 @@ import type { Metadata } from 'next';
 import { getAllPosts, getAllTags } from '@/lib/mdx';
 import { PostCard } from '@/components/PostCard';
 import { TagPill } from '@/components/TagPill';
+import { ogImageUrl } from '@/lib/og';
 
 export const metadata: Metadata = {
   title: 'Writing',
   description: 'Notes on distributed systems, GenAI, and software engineering.',
+  openGraph: {
+    title: 'Writing',
+    description: 'Notes on distributed systems, GenAI, and software engineering.',
+    images: [ogImageUrl('Writing', 'PRANAV KURAL')],
+  },
 };
 
 export default function WritingPage() {

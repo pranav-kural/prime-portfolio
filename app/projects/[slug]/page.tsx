@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { allProjects, projectBySlug } from '@/content/projects';
 import { caseStudyExists } from '@/lib/case-studies';
+import { ogImageUrl } from '@/lib/og';
 import { TagPill } from '@/components/TagPill';
 import { MdxBody } from '@/components/Mdx';
 
@@ -23,6 +24,11 @@ export async function generateMetadata({
   return {
     title: project.name,
     description: project.tagline,
+    openGraph: {
+      title: project.name,
+      description: project.tagline,
+      images: [ogImageUrl(project.name, 'CASE STUDY')],
+    },
   };
 }
 

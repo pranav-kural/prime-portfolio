@@ -1,10 +1,16 @@
 import type { Metadata } from 'next';
 import { readingList } from '@/content/reading';
 import { RailLayout } from '@/components/RailLayout';
+import { ogImageUrl } from '@/lib/og';
 
 export const metadata: Metadata = {
   title: 'Reading',
   description: 'A curated list of papers worth reading on AI, ML, NLP, and security.',
+  openGraph: {
+    title: 'Reading list',
+    description: 'A curated list of papers worth reading.',
+    images: [ogImageUrl('Reading list', 'PRANAV KURAL')],
+  },
 };
 
 export default function ReadingPage() {

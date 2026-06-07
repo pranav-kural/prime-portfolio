@@ -6,6 +6,7 @@ import { TagPill } from '@/components/TagPill';
 import { MdxBody } from '@/components/Mdx';
 import { Toc } from '@/components/Toc';
 import { site } from '@/content/site';
+import { ogImageUrl } from '@/lib/og';
 
 type Params = { slug: string };
 
@@ -30,6 +31,7 @@ export async function generateMetadata({
       type: 'article',
       publishedTime: `${post.date}T00:00:00Z`,
       tags: post.tags,
+      images: [ogImageUrl(post.title, 'WRITING')],
     },
   };
 }

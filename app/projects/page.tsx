@@ -5,11 +5,17 @@ import { ProjectCard } from '@/components/ProjectCard';
 import { RailLayout } from '@/components/RailLayout';
 import { TagPill } from '@/components/TagPill';
 import { tagSlug } from '@/lib/tags';
+import { ogImageUrl } from '@/lib/og';
 import Link from 'next/link';
 
 export const metadata: Metadata = {
   title: 'Projects',
   description: 'Highlighted, past, and open-source projects by Pranav Kural.',
+  openGraph: {
+    title: 'Projects',
+    description: 'Highlighted, past, and open-source projects.',
+    images: [ogImageUrl('Projects', 'PRANAV KURAL')],
+  },
 };
 
 type Search = { tag?: string };

@@ -4,10 +4,16 @@ import { experience } from '@/content/experience';
 import { socials } from '@/content/site';
 import { RailLayout } from '@/components/RailLayout';
 import { MetaRow } from '@/components/MetaRow';
+import { ogImageUrl } from '@/lib/og';
 
 export const metadata: Metadata = {
   title: 'About',
   description: 'About Pranav Kural — software engineer at AWS.',
+  openGraph: {
+    title: 'About',
+    description: 'About Pranav Kural — software engineer at AWS.',
+    images: [ogImageUrl('About', 'PRANAV KURAL')],
+  },
 };
 
 export default function AboutPage() {
