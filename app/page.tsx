@@ -5,8 +5,9 @@ import { featuredProjects } from '@/content/projects';
 import { getAllPosts } from '@/lib/mdx';
 import { ProjectCard } from '@/components/ProjectCard';
 import { PostCard } from '@/components/PostCard';
-import { Greeting } from '@/components/Greeting';
 import { site } from '@/content/site';
+
+const GREETINGS = ['Hello', 'Hola', 'नमस्ते', 'こんにちは', '你好', 'Привет'];
 
 export default function Home() {
   const featured = featuredProjects();
@@ -15,8 +16,13 @@ export default function Home() {
   return (
     <div className="space-y-20">
       <section>
-        <Greeting />
-        <h1 className="mt-8 text-2xl sm:text-3xl font-semibold tracking-tight">
+        <p
+          aria-hidden="true"
+          className="text-2xl sm:text-3xl font-medium tracking-tight text-[var(--fg-muted)]"
+        >
+          {GREETINGS.join(' · ')}
+        </p>
+        <h1 className="mt-6 text-3xl sm:text-4xl font-semibold tracking-tight">
           {site.name}
         </h1>
         <p className="mt-3 max-w-prose text-lg leading-relaxed text-[var(--fg-muted)]">
