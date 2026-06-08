@@ -5,6 +5,7 @@ import { featuredProjects } from '@/content/projects';
 import { getAllPosts } from '@/lib/mdx';
 import { ProjectCard } from '@/components/ProjectCard';
 import { PostCard } from '@/components/PostCard';
+import { Greeting } from '@/components/Greeting';
 import { site } from '@/content/site';
 
 export default function Home() {
@@ -14,11 +15,14 @@ export default function Home() {
   return (
     <div className="space-y-20">
       <section>
-        <h1 className="h-display">{site.name}</h1>
-        <p className="mt-5 max-w-prose text-lg leading-relaxed text-[var(--fg-muted)]">
+        <Greeting />
+        <h1 className="mt-8 text-2xl sm:text-3xl font-semibold tracking-tight">
+          {site.name}
+        </h1>
+        <p className="mt-3 max-w-prose text-lg leading-relaxed text-[var(--fg-muted)]">
           {intro}
         </p>
-        <p className="label-mono mt-8 text-[var(--emerald)]">
+        <p className="label-mono mt-6 text-[var(--emerald)]">
           CURRENTLY — AWS S3 METADATA · {site.location.toUpperCase()}
         </p>
       </section>
