@@ -39,3 +39,6 @@ playwright/.cache
 
 # claude code local state
 .claude/
+
+# claude conversation exports
+*-claude-*.md

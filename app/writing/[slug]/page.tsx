@@ -79,7 +79,7 @@ export default async function PostPage({
             </div>
           ) : null}
         </header>
-        <MdxBody>
+        <MdxBody wide>
           <Post />
         </MdxBody>
         <footer className="border-t border-[var(--border)] pt-6 mt-12 flex flex-wrap gap-x-6 gap-y-2 font-mono text-xs text-[var(--fg-subtle)]">

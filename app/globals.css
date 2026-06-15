@@ -27,7 +27,7 @@
   --color-purple-fg: var(--purple-fg);
 
   /* Layout */
-  --container-prose: 38rem;
+  --container-prose: 44rem;
   --container-page: 72rem;
 }
 
@@ -160,16 +160,16 @@ a:hover {
   border-color: var(--purple-soft);
 }
 
-/* rehype-pretty-code: theme switching */
-[data-theme='dark'] code[data-theme*='light'],
-[data-theme='dark'] code[data-theme*='light'] span {
-  display: none;
+/* rehype-pretty-code: token colors via CSS variables.
+ * Plugin emits each token with --shiki-light and --shiki-dark inline.
+ * Default to light; override to dark when [data-theme='dark']. */
+code[data-theme],
+code[data-theme] span {
+  color: var(--shiki-light);
 }
-[data-theme='light'] code[data-theme*='dark'],
-[data-theme='light'] code[data-theme*='dark'] span,
-:root:not([data-theme='dark']) code[data-theme*='dark'],
-:root:not([data-theme='dark']) code[data-theme*='dark'] span {
-  display: none;
+[data-theme='dark'] code[data-theme],
+[data-theme='dark'] code[data-theme] span {
+  color: var(--shiki-dark);
 }
 pre {
   background: var(--surface);

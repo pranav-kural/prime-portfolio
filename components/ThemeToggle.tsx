@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { Moon, Sun } from 'lucide-react';
 
 type Theme = 'light' | 'dark';
 
@@ -15,8 +16,6 @@ export function ThemeToggle() {
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
-    // Defer to post-hydration: read what ThemeScript already set on <html>
-    // and mark mounted so we render the real toggle (avoiding hydration mismatch).
     // eslint-disable-next-line react-hooks/set-state-in-effect
     setMounted(true);
     setTheme(readTheme());
@@ -32,12 +31,7 @@ export function ThemeToggle() {
   }
 
   if (!mounted) {
-    // Render a placeholder of equal width to avoid layout shift
-    return (
-      <span className="font-mono text-xs text-[var(--fg-subtle)] w-12 inline-block text-right">
-        …
-      </span>
-    );
+    return <span className="inline-block size-4" aria-hidden="true" />;
   }
 
   return (
@@ -46,9 +40,9 @@ export function ThemeToggle() {
       onClick={toggle}
       aria-pressed={theme === 'dark'}
       aria-label={`Switch to ${theme === 'light' ? 'dark' : 'light'} theme`}
-      className="font-mono text-xs uppercase tracking-wider text-[var(--fg-subtle)] hover:text-[var(--cyan)] transition-colors"
+      className="inline-flex items-center text-[var(--fg-subtle)] hover:text-[var(--cyan)] transition-colors"
     >
-      {theme === 'light' ? 'dark' : 'light'}
+      {theme === 'light' ? <Moon className="size-4" /> : <Sun className="size-4" />}
     </button>
   );
 }

@@ -70,6 +70,14 @@ export const mdxComponents = {
 
 export type MdxComponents = typeof mdxComponents;
 
-export function MdxBody({ children }: { children: ReactNode }) {
-  return <div className="max-w-[var(--container-prose)]">{children}</div>;
+export function MdxBody({
+  children,
+  wide = false,
+}: {
+  children: ReactNode;
+  wide?: boolean;
+}) {
+  return (
+    <div className={wide ? '' : 'max-w-[var(--container-prose)]'}>{children}</div>
+  );
 }
