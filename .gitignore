@@ -42,3 +42,4 @@ playwright/.cache
 
 # claude conversation exports
 *-claude-*.md
+prime-portfolio-june-*.md
