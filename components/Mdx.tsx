@@ -35,6 +35,15 @@ export const mdxComponents = {
   h3: (props: ComponentProps<'h3'>) => (
     <h3 className="mt-8 mb-3 text-lg font-medium" {...props} />
   ),
+  h4: (props: ComponentProps<'h4'>) => (
+    <h4 className="mt-6 mb-2 text-base font-semibold" {...props} />
+  ),
+  h5: (props: ComponentProps<'h5'>) => (
+    <h5 className="mt-6 mb-2 text-sm font-semibold uppercase tracking-wide" {...props} />
+  ),
+  h6: (props: ComponentProps<'h6'>) => (
+    <h6 className="mt-6 mb-2 text-sm font-semibold text-[var(--fg-muted)]" {...props} />
+  ),
   p: (props: ComponentProps<'p'>) => <p className="my-4 leading-7" {...props} />,
   ul: (props: ComponentProps<'ul'>) => (
     <ul className="my-4 list-disc pl-6 space-y-2 marker:text-[var(--fg-subtle)]" {...props} />

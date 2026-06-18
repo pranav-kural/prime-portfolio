@@ -95,15 +95,18 @@ body {
   color: var(--fg);
 }
 
-/* Default link treatment: no underline; hover gets a thin underline */
-a {
-  color: inherit;
-  text-decoration: none;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 0.25em;
-}
-a:hover {
-  text-decoration: underline;
+/* Default link treatment: no underline; hover gets a thin underline.
+ * Layered into base so utility classes like text-[var(--cyan)] still win. */
+@layer base {
+  a {
+    color: inherit;
+    text-decoration: none;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.25em;
+  }
+  a:hover {
+    text-decoration: underline;
+  }
 }
 
 /* Focus-visible: emerald, offset 2px */
@@ -190,4 +193,21 @@ pre code {
   border: 1px solid var(--border);
   border-radius: 3px;
   padding: 0.1em 0.35em;
+}
+
+/* Image captions in migrated MDX posts: legacy Bootstrap classes
+ * (text-muted, text-size-sm, fw-light) are reused here as caption styling. */
+.text-muted {
+  color: var(--fg-subtle);
+  text-align: center;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  margin-top: 0.5rem;
+  margin-bottom: 1.5rem;
+}
+.text-size-sm {
+  font-size: 0.875rem;
+}
+.fw-light {
+  font-weight: 300;
 }
