@@ -23,7 +23,7 @@ export default function Home() {
           {GREETINGS.join(' · ')}
         </p>
         <h1 className="mt-6 text-3xl sm:text-4xl font-semibold tracking-tight">
-          {site.name}
+          Hi, I&apos;m Pranav.
         </h1>
         <p className="mt-3 max-w-prose text-lg leading-relaxed text-[var(--fg-muted)]">
           {intro}
@@ -50,7 +50,7 @@ export default function Home() {
       {recent.length > 0 ? (
         <section className="space-y-6">
           <div className="flex items-baseline justify-between">
-            <h2 className="label-mono text-[var(--fg)]">Recent writing</h2>
+            <h2 className="label-mono text-[var(--fg)]">Recent writings</h2>
             <Link href="/writing" className="font-mono text-xs text-[var(--fg-subtle)] hover:text-[var(--fg)]">
               All posts →
             </Link>

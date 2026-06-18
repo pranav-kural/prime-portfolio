@@ -1,7 +1,7 @@
 import type { Education } from '@/lib/types';
 
 export const intro =
-  "I'm a software engineer at AWS on the S3 Metadata team, focused on distributed systems. Outside of work, I build full-stack apps and open-source GenAI tooling.";
+  "Glad to have you here. I'm a software engineer at AWS on the S3 Metadata team, focused on distributed systems. Outside of work, I build full-stack apps and open-source GenAI tooling.";
 
 export const now =
   'Building distributed metadata systems on the AWS S3 Metadata team. Off-hours: LLM-powered intent recognition, real-time insight pipelines, and the occasional essay.';
