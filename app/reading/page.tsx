@@ -4,12 +4,12 @@ import { RailLayout } from '@/components/RailLayout';
 import { ogImageUrl } from '@/lib/og';
 
 export const metadata: Metadata = {
-  title: 'Reading',
+  title: 'Readings',
   description: 'A curated list of papers worth reading on AI, ML, NLP, and security.',
   openGraph: {
-    title: 'Reading list',
+    title: 'Readings',
     description: 'A curated list of papers worth reading.',
-    images: [ogImageUrl('Reading list', 'PRANAV KURAL')],
+    images: [ogImageUrl('Readings', 'PRANAV KURAL')],
   },
 };
 
@@ -17,7 +17,7 @@ export default function ReadingPage() {
   return (
     <div className="space-y-12">
       <header className="space-y-4">
-        <h1 className="h-display">Reading list</h1>
+        <h1 className="h-display">Readings</h1>
         <p className="text-lg text-[var(--fg-muted)] max-w-prose">
           Papers I keep coming back to, grouped by topic. Mostly AI/ML, with a side of privacy and security.
         </p>

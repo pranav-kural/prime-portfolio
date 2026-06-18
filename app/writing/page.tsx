@@ -5,12 +5,12 @@ import { TagPill } from '@/components/TagPill';
 import { ogImageUrl } from '@/lib/og';
 
 export const metadata: Metadata = {
-  title: 'Writing',
+  title: 'Writings',
   description: 'Notes on distributed systems, GenAI, and software engineering.',
   openGraph: {
-    title: 'Writing',
+    title: 'Writings',
     description: 'Notes on distributed systems, GenAI, and software engineering.',
-    images: [ogImageUrl('Writing', 'PRANAV KURAL')],
+    images: [ogImageUrl('Writings', 'PRANAV KURAL')],
   },
 };
 
@@ -21,7 +21,7 @@ export default function WritingPage() {
   return (
     <div className="space-y-12">
       <header className="space-y-4">
-        <h1 className="h-display">Writing</h1>
+        <h1 className="h-display">Writings</h1>
         <p className="text-lg text-[var(--fg-muted)] max-w-prose">
           Notes on distributed systems, GenAI tooling, and whatever I&apos;m debugging that week.
         </p>

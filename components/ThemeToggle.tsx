@@ -31,7 +31,7 @@ export function ThemeToggle() {
   }
 
   if (!mounted) {
-    return <span className="inline-block size-4" aria-hidden="true" />;
+    return <span className="inline-block size-5" aria-hidden="true" />;
   }
 
   return (
@@ -40,9 +40,9 @@ export function ThemeToggle() {
       onClick={toggle}
       aria-pressed={theme === 'dark'}
       aria-label={`Switch to ${theme === 'light' ? 'dark' : 'light'} theme`}
-      className="inline-flex items-center text-[var(--fg-subtle)] hover:text-[var(--cyan)] transition-colors"
+      className="inline-flex items-center cursor-pointer text-[var(--fg)] hover:text-[var(--cyan)] transition-colors"
     >
-      {theme === 'light' ? <Moon className="size-4" /> : <Sun className="size-4" />}
+      {theme === 'light' ? <Moon className="size-5" /> : <Sun className="size-5" />}
     </button>
   );
 }
